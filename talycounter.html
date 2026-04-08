@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tally Counter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  background: url("https://wallpaperaccess.com/full/1262292.jpg") no-repeat center center;
+  background-size: cover;
+    }
+
+    .card {
+      background: #bdbdc6;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 280px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h4 {
+      letter-spacing: 2px;
+      color: #232222;
+      margin-bottom: 20px;
+    }
+
+    .count {
+      font-size: 60px;
+      color: #d79406;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #e0e0e5;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #d0d0d8;
+    }
+
+    .reset {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #e0e0e5;
+      cursor: pointer;
+    }
+
+    .reset:hover {
+      background: #d0d0d8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h4><b>TALLY COUNTER</b></h4>
+    <div class="count" id="count">0</div>
+
+    <div class="buttons">
+      <button onclick="decrease()"><b>− Minus</b></button>
+      <button onclick="increase()"><b>+ Plus</b></button>
+    </div>
+
+    <button class="reset" onclick="reset()"><b>⟳ Reset Counter</b></button>
+  </div>
+
+  <script>
+    let count = 0;
+    const countDisplay = document.getElementById("count");
+
+    function updateDisplay() {
+      countDisplay.textContent = count;
+    }
+
+    function increase() {
+      count++;
+      updateDisplay();
+    }
+
+    function decrease() {
+      count--;
+      updateDisplay();
+    }
+
+    function reset() {
+      count = 0;
+      updateDisplay();
+    }
+  </script>
+
+</body>
+</html>
